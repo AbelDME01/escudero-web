@@ -1,0 +1,230 @@
+---
+---
+
+<section class="hero" aria-label="Hero principal">
+  <div class="container hero__inner">
+    <!-- Content -->
+    <div class="hero__content">
+      <span class="section-label">Distribuidores de confianza en el Corredor del Henares</span>
+
+      <h1 class="hero__title">
+        Su socio en<br />
+        <em>distribución</em><br />
+        de hostelería
+      </h1>
+
+      <p class="hero__subtitle">
+        Más de 20 años suministrando a bares, restaurantes y hoteles de la zona con entrega diaria,
+        catálogo completo y trato personalizado.
+      </p>
+
+      <div class="hero__ctas">
+        <a href="#contacto" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72c.13 1 .36 1.97.71 2.9a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.24-1.24a2 2 0 012.11-.45c.93.35 1.9.58 2.9.71A2 2 0 0122 16.92z"/>
+          </svg>
+          Solicitar Presupuesto
+        </a>
+        <a href="#catalogo" class="btn btn-outline">
+          Ver Catálogo
+        </a>
+      </div>
+
+      <!-- Stats -->
+      <div class="hero__stats">
+        <div class="hero__stat">
+          <span class="hero__stat-value">+20</span>
+          <span class="hero__stat-label">Años de experiencia</span>
+        </div>
+        <div class="hero__stat-divider" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-value">6</span>
+          <span class="hero__stat-label">Municipios cubiertos</span>
+        </div>
+        <div class="hero__stat-divider" aria-hidden="true"></div>
+        <div class="hero__stat">
+          <span class="hero__stat-value">+500</span>
+          <span class="hero__stat-label">Referencias en catálogo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image -->
+    <div class="hero__image-wrapper">
+      <div class="hero__image-frame">
+        <img
+          src="https://images.unsplash.com/photo-1659353740953-c93814e4a2a5?w=1200&q=80"
+          alt="Repartidor de Escudero S.L. entregando pedidos a un establecimiento de hostelería"
+          class="hero__image"
+          loading="eager"
+          width="600"
+          height="700"
+        />
+        <!-- Accent badge -->
+        <div class="hero__badge">
+          <span class="hero__badge-number">24h</span>
+          <span class="hero__badge-text">Entrega<br />garantizada</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--color-cream);
+    padding: 4rem 0 3rem;
+    overflow: hidden;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  /* Content */
+  .hero__title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--color-black);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__title em {
+    font-style: italic;
+    color: var(--color-crimson);
+  }
+
+  .hero__subtitle {
+    font-size: 1.0625rem;
+    color: var(--color-gray-600);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  /* Stats */
+  .hero__stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hero__stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--color-black);
+    line-height: 1;
+  }
+
+  .hero__stat-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--color-gray-400);
+    text-transform: uppercase;
+  }
+
+  .hero__stat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background-color: var(--color-gray-200);
+  }
+
+  /* Image */
+  .hero__image-wrapper {
+    position: relative;
+  }
+
+  .hero__image-frame {
+    position: relative;
+    aspect-ratio: 4/5;
+    max-height: 580px;
+  }
+
+  .hero__image-frame::before {
+    content: '';
+    position: absolute;
+    inset: -0.75rem -0.75rem 0.75rem 0.75rem;
+    border: 1px solid var(--color-crimson);
+    opacity: 0.3;
+    z-index: 0;
+  }
+
+  .hero__image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .hero__badge {
+    position: absolute;
+    bottom: 2rem;
+    left: -1.5rem;
+    z-index: 2;
+    background-color: var(--color-crimson);
+    color: #fff;
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .hero__badge-number {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .hero__badge-text {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding: 5rem 0 4rem;
+    }
+
+    .hero__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .hero__image-frame {
+      max-height: 640px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__inner {
+      grid-template-columns: 55% 45%;
+    }
+  }
+</style>

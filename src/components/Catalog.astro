@@ -1,0 +1,226 @@
+---
+const categories = [
+  {
+    title: 'Alimentación',
+    description: 'Conservas, aceites, salsas, especias y productos secos de primeras marcas.',
+    image: 'https://images.unsplash.com/photo-1606237906294-ae86d103d715?w=800&q=80',
+    tag: 'Frescos y secos',
+  },
+  {
+    title: 'Bebidas',
+    description: 'Refrescos, aguas, cervezas, vinos, licores y bebidas calientes.',
+    image: 'https://images.unsplash.com/photo-1753791271874-0de2a444e869?w=800&q=80',
+    tag: 'Toda la gama',
+  },
+  {
+    title: 'Menaje',
+    description: 'Vajilla, cristalería, cubertería y utensilios de cocina profesionales.',
+    image: 'https://images.unsplash.com/photo-1743793055911-52e19beba5d8?w=800&q=80',
+    tag: 'Profesional',
+  },
+  {
+    title: 'Maquinaria',
+    description: 'Equipamiento de cocina, frío industrial y maquinaria de bar.',
+    image: 'https://images.unsplash.com/photo-1771039753494-dcba1a9d3085?w=800&q=80',
+    tag: 'Equipamiento',
+  },
+  {
+    title: 'Limpieza',
+    description: 'Detergentes, desinfectantes y productos de higiene certificados para hostelería.',
+    image: 'https://images.unsplash.com/photo-1563453392212-326f5e854473?w=800&q=80',
+    tag: 'Certificados',
+  },
+];
+---
+
+<section class="catalog" id="catalogo" aria-labelledby="catalog-heading">
+  <div class="container">
+    <div class="catalog__header">
+      <span class="section-label">Nuestro catálogo</span>
+      <h2 class="catalog__title" id="catalog-heading">
+        Todo lo que necesita<br />
+        <em>su establecimiento</em>
+      </h2>
+      <p class="catalog__subtitle">
+        Cinco familias de producto, más de 500 referencias. Un solo proveedor para toda su cocina.
+      </p>
+    </div>
+
+    <div class="catalog__grid">
+      {categories.map((cat, i) => (
+        <article class={`catalog-card ${i === 0 ? 'catalog-card--featured' : ''}`}>
+          <div class="catalog-card__image-wrap">
+            <img
+              src={cat.image}
+              alt={`Categoría ${cat.title} — distribución hostelería`}
+              class="catalog-card__image"
+              loading="lazy"
+              width="400"
+              height="480"
+            />
+            <div class="catalog-card__overlay" aria-hidden="true"></div>
+          </div>
+          <div class="catalog-card__content">
+            <span class="catalog-card__tag">{cat.tag}</span>
+            <h3 class="catalog-card__title">{cat.title}</h3>
+            <p class="catalog-card__desc">{cat.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="catalog__cta-wrap">
+      <a href="#contacto" class="btn btn-primary">
+        Solicitar catálogo completo
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalog {
+    background-color: var(--color-cream);
+    padding: 5rem 0;
+  }
+
+  .catalog__header {
+    max-width: 560px;
+    margin-bottom: 3rem;
+  }
+
+  .catalog__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-black);
+    margin-bottom: 1rem;
+  }
+
+  .catalog__title em {
+    font-style: italic;
+    color: var(--color-crimson);
+  }
+
+  .catalog__subtitle {
+    color: var(--color-gray-600);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  /* Grid layout */
+  .catalog__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .catalog-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    cursor: default;
+  }
+
+  .catalog-card--featured {
+    aspect-ratio: 16/9;
+  }
+
+  .catalog-card__image-wrap {
+    position: absolute;
+    inset: 0;
+  }
+
+  .catalog-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease;
+  }
+
+  .catalog-card:hover .catalog-card__image {
+    transform: scale(1.04);
+  }
+
+  .catalog-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(10, 10, 10, 0.85) 0%,
+      rgba(10, 10, 10, 0.3) 50%,
+      rgba(10, 10, 10, 0.1) 100%
+    );
+    transition: opacity var(--transition-base);
+  }
+
+  .catalog-card__content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1.5rem;
+    z-index: 1;
+  }
+
+  .catalog-card__tag {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+    background-color: rgba(196, 30, 58, 0.15);
+    border: 1px solid rgba(196, 30, 58, 0.4);
+    padding: 0.25rem 0.625rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .catalog-card__title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.375rem;
+  }
+
+  .catalog-card__desc {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.5;
+    max-width: 320px;
+  }
+
+  .catalog__cta-wrap {
+    display: flex;
+    justify-content: center;
+  }
+
+  @media (min-width: 640px) {
+    .catalog__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .catalog-card--featured {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .catalog__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .catalog-card--featured {
+      grid-column: 1 / 3;
+      grid-row: 1 / 3;
+      aspect-ratio: unset;
+    }
+
+    .catalog-card:not(.catalog-card--featured) {
+      aspect-ratio: 4/3;
+    }
+  }
+</style>
