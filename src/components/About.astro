@@ -40,7 +40,7 @@ const iconPaths: Record<string, string> = {
     <div class="about__inner">
 
       <!-- Image side -->
-      <div class="about__image-side">
+      <div class="about__image-side" data-animate>
         <div class="about__image-frame">
           <img
             src="https://images.unsplash.com/photo-1768796372610-f844d490a734?w=800&q=80"
@@ -62,26 +62,26 @@ const iconPaths: Record<string, string> = {
 
       <!-- Content side -->
       <div class="about__content">
-        <span class="section-label">Quiénes somos</span>
-        <h2 class="about__title" id="about-heading">
+        <span class="section-label" data-animate>Quiénes somos</span>
+        <h2 class="about__title" id="about-heading" data-animate data-delay="100">
           Una empresa familiar<br />
           <em>con vocación de servicio</em>
         </h2>
-        <p class="about__text">
+        <p class="about__text" data-animate data-delay="200">
           Escudero S.L. nació en Alcalá de Henares en 1998 con una misión clara: ser el distribuidor
           de referencia para la hostelería del Corredor del Henares. Lo que empezó como un pequeño
           almacén familiar se ha convertido en una empresa con flota propia, almacén de 2.000 m²
           y un equipo de más de 15 profesionales.
         </p>
-        <p class="about__text">
+        <p class="about__text" data-animate data-delay="300">
           Mantenemos la esencia de nuestros orígenes: el trato cercano, el compromiso con cada cliente
           y la convicción de que la puntualidad en la entrega no es un extra, sino una obligación.
         </p>
 
         <!-- Values -->
         <ul class="about__values" role="list">
-          {values.map((value) => (
-            <li class="about__value-item">
+          {values.map((value, i) => (
+            <li class="about__value-item" data-animate data-delay={String(400 + i * 100)}>
               <div class="about__value-icon" set:html={iconPaths[value.icon]} aria-hidden="true" />
               <div class="about__value-body">
                 <h3 class="about__value-title">{value.title}</h3>
@@ -131,6 +131,11 @@ const iconPaths: Record<string, string> = {
     height: 480px;
     object-fit: cover;
     object-position: center;
+    transition: transform 0.6s ease;
+  }
+
+  .about__image-frame:hover .about__image {
+    transform: scale(1.03);
   }
 
   .about__stat-card {

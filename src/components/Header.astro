@@ -264,4 +264,12 @@ const navLinks = [
       mobileMenu.setAttribute('aria-hidden', 'true');
     });
   });
+
+  // Scroll to top when clicking "Inicio" or the logo
+  document.querySelectorAll('a[href="#inicio"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
 </script>

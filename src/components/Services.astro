@@ -51,7 +51,7 @@ const icons: Record<string, string> = {
 
 <section class="services" id="servicios" aria-labelledby="services-heading">
   <div class="container">
-    <div class="services__header">
+    <div class="services__header" data-animate>
       <span class="section-label">Lo que ofrecemos</span>
       <h2 class="services__title" id="services-heading">
         Distribución pensada<br />
@@ -64,7 +64,7 @@ const icons: Record<string, string> = {
 
     <div class="services__grid">
       {services.map((service, index) => (
-        <article class="service-card">
+        <article class="service-card" data-animate data-delay={String((index + 1) * 100)}>
           <div class="service-card__number">{String(index + 1).padStart(2, '0')}</div>
           <div class="service-card__icon" set:html={icons[service.icon]} />
           <h3 class="service-card__title">{service.title}</h3>
@@ -123,11 +123,13 @@ const icons: Record<string, string> = {
     background-color: var(--color-card-dark);
     padding: 2.5rem 2rem;
     position: relative;
-    transition: background-color var(--transition-base);
+    transition: background-color var(--transition-base), transform 0.3s ease, box-shadow 0.3s ease;
   }
 
   .service-card:hover {
     background-color: #202020;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
 
   .service-card__number {

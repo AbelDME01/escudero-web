@@ -5,20 +5,20 @@
   <div class="container hero__inner">
     <!-- Content -->
     <div class="hero__content">
-      <span class="section-label">Distribuidores de confianza en el Corredor del Henares</span>
+      <span class="hero-anim hero-anim--1 section-label">Distribuidores de confianza en el Corredor del Henares</span>
 
-      <h1 class="hero__title">
+      <h1 class="hero__title hero-anim hero-anim--2">
         Su socio en<br />
         <em>distribución</em><br />
         de hostelería
       </h1>
 
-      <p class="hero__subtitle">
+      <p class="hero__subtitle hero-anim hero-anim--3">
         Más de 20 años suministrando a bares, restaurantes y hoteles de la zona con entrega diaria,
         catálogo completo y trato personalizado.
       </p>
 
-      <div class="hero__ctas">
+      <div class="hero__ctas hero-anim hero-anim--4">
         <a href="#contacto" class="btn btn-primary">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72c.13 1 .36 1.97.71 2.9a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.24-1.24a2 2 0 012.11-.45c.93.35 1.9.58 2.9.71A2 2 0 0122 16.92z"/>
@@ -31,7 +31,7 @@
       </div>
 
       <!-- Stats -->
-      <div class="hero__stats">
+      <div class="hero__stats hero-anim hero-anim--5">
         <div class="hero__stat">
           <span class="hero__stat-value">+20</span>
           <span class="hero__stat-label">Años de experiencia</span>
@@ -50,7 +50,7 @@
     </div>
 
     <!-- Image -->
-    <div class="hero__image-wrapper">
+    <div class="hero__image-wrapper hero-anim hero-anim--3">
       <div class="hero__image-frame">
         <img
           src="https://images.unsplash.com/photo-1659353740953-c93814e4a2a5?w=1200&q=80"
@@ -205,6 +205,40 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1.4;
+  }
+
+  /* Hero load animations */
+  .hero-anim {
+    opacity: 0;
+    transform: translateY(22px);
+    animation: heroFadeUp 0.7s ease forwards;
+  }
+
+  @keyframes heroFadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-anim--1 { animation-delay: 0.05s; }
+  .hero-anim--2 { animation-delay: 0.18s; }
+  .hero-anim--3 { animation-delay: 0.32s; }
+  .hero-anim--4 { animation-delay: 0.46s; }
+  .hero-anim--5 { animation-delay: 0.60s; }
+
+  /* Image hover */
+  .hero__image {
+    transition: transform 0.6s ease;
+  }
+
+  .hero__image-frame:hover .hero__image {
+    transform: scale(1.03);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-anim {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
   }
 
   @media (min-width: 768px) {

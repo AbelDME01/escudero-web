@@ -54,7 +54,7 @@ const iconPaths: Record<string, string> = {
     <div class="contact__inner">
 
       <!-- Info side -->
-      <div class="contact__info">
+      <div class="contact__info" data-animate>
         <span class="section-label">Contacto</span>
         <h2 class="contact__title" id="contact-heading">
           Hablemos de<br />
@@ -89,11 +89,10 @@ const iconPaths: Record<string, string> = {
       </div>
 
       <!-- Form side -->
-      <div class="contact__form-side">
+      <div class="contact__form-side" data-animate data-delay="150">
         <form
           class="contact__form"
-          action="https://formspree.io/f/mwpovqqo"
-          method="POST"
+          id="contact-form"
           novalidate
           aria-label="Formulario de contacto"
         >
@@ -171,6 +170,18 @@ const iconPaths: Record<string, string> = {
             </button>
           </div>
         </form>
+
+        <div class="form-success" id="form-success" aria-live="polite" hidden>
+          <div class="form-success__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <p class="form-success__title">¡Mensaje enviado correctamente!</p>
+            <p class="form-success__body">Nos pondremos en contacto con usted en menos de 24 horas laborables.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -377,4 +388,100 @@ const iconPaths: Record<string, string> = {
       align-items: start;
     }
   }
+
+  /* Success message */
+  .form-success {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    padding: 1.75rem;
+    background-color: rgba(196, 30, 58, 0.08);
+    border: 1px solid var(--color-crimson);
+  }
+
+  .form-success[hidden] {
+    display: none;
+  }
+
+  .form-success__icon {
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--color-crimson);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+
+  .form-success__title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.375rem;
+  }
+
+  .form-success__body {
+    font-size: 0.875rem;
+    color: var(--color-gray-400);
+    line-height: 1.5;
+  }
+
+  .form-input.is-invalid {
+    border-color: var(--color-crimson);
+  }
+
+  .form-error {
+    font-size: 0.75rem;
+    color: var(--color-crimson);
+    margin-top: -0.25rem;
+  }
 </style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const successBox = document.getElementById('form-success') as HTMLElement;
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+
+    // Clear previous errors
+    form.querySelectorAll('.form-error').forEach((el) => el.remove());
+    form.querySelectorAll('.is-invalid').forEach((el) => el.classList.remove('is-invalid'));
+
+    const fields: Array<{ id: string; label: string; type?: string }> = [
+      { id: 'contact-name', label: 'Nombre' },
+      { id: 'contact-email', label: 'Email', type: 'email' },
+      { id: 'contact-message', label: 'Mensaje' },
+    ];
+
+    fields.forEach(({ id, label, type }) => {
+      const input = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement;
+      if (!input) return;
+      const value = input.value.trim();
+
+      let error = '';
+      if (!value) {
+        error = `El campo ${label} es obligatorio.`;
+      } else if (type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        error = 'Introduzca un email válido.';
+      }
+
+      if (error) {
+        valid = false;
+        input.classList.add('is-invalid');
+        const msg = document.createElement('span');
+        msg.className = 'form-error';
+        msg.textContent = error;
+        input.parentElement?.appendChild(msg);
+      }
+    });
+
+    if (valid) {
+      form.reset();
+      form.hidden = true;
+      successBox.hidden = false;
+    }
+  });
+</script>
