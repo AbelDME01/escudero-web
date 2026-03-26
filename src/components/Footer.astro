@@ -1,0 +1,287 @@
+---
+const navLinks = [
+  { label: 'Inicio', href: '#inicio' },
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Catálogo', href: '#catalogo' },
+  { label: 'Cobertura', href: '#cobertura' },
+  { label: 'Nosotros', href: '#nosotros' },
+  { label: 'Contacto', href: '#contacto' },
+];
+
+const productLinks = [
+  { label: 'Alimentación', href: '#catalogo' },
+  { label: 'Bebidas', href: '#catalogo' },
+  { label: 'Menaje', href: '#catalogo' },
+  { label: 'Maquinaria', href: '#catalogo' },
+  { label: 'Limpieza', href: '#catalogo' },
+];
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="footer" aria-label="Pie de página">
+  <div class="container">
+    <div class="footer__top">
+
+      <!-- Brand column -->
+      <div class="footer__brand">
+        <a href="#inicio" class="footer__logo" aria-label="Escudero S.L. — Ir al inicio">
+          <span class="footer__logo-mark">E</span>
+          <span class="footer__logo-text">ESCUDERO <span class="footer__logo-sl">S.L.</span></span>
+        </a>
+        <p class="footer__tagline">
+          Distribución de hostelería en el Corredor del Henares desde 1998.
+          Entrega diaria, catálogo completo, trato cercano.
+        </p>
+        <div class="footer__badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Alcalá de Henares, Madrid</span>
+        </div>
+      </div>
+
+      <!-- Navigation column -->
+      <div class="footer__col">
+        <h3 class="footer__col-heading">Navegación</h3>
+        <ul class="footer__link-list" role="list">
+          {navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer__link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Products column -->
+      <div class="footer__col">
+        <h3 class="footer__col-heading">Productos</h3>
+        <ul class="footer__link-list" role="list">
+          {productLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer__link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact column -->
+      <div class="footer__col">
+        <h3 class="footer__col-heading">Contacto</h3>
+        <ul class="footer__contact-list" role="list">
+          <li>
+            <a href="tel:+34918000000" class="footer__contact-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .94h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+              </svg>
+              +34 918 XX XX XX
+            </a>
+          </li>
+          <li>
+            <a href="mailto:info@escuderodistribucion.es" class="footer__contact-item">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              info@escuderodistribucion.es
+            </a>
+          </li>
+          <li class="footer__contact-text">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Lun–Vie 07:00–18:00<br />Sáb 08:00–13:00
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer__bottom">
+      <p class="footer__copyright">
+        &copy; {currentYear} Escudero S.L. Todos los derechos reservados.
+      </p>
+      <p class="footer__legal">
+        Distribución de hostelería · Alcalá de Henares, Madrid
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--color-dark-bg);
+    color: #fff;
+    padding-top: 4rem;
+  }
+
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid #1A1A1A;
+  }
+
+  /* Brand */
+  .footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__logo-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    background-color: var(--color-crimson);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .footer__logo-text {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #fff;
+  }
+
+  .footer__logo-sl {
+    color: var(--color-gray-400);
+  }
+
+  .footer__tagline {
+    font-size: 0.875rem;
+    color: var(--color-gray-400);
+    line-height: 1.7;
+    max-width: 280px;
+    margin-bottom: 1rem;
+  }
+
+  .footer__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.75rem;
+    color: var(--color-gray-400);
+  }
+
+  .footer__badge svg {
+    color: var(--color-crimson);
+  }
+
+  /* Columns */
+  .footer__col-heading {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .footer__link {
+    font-size: 0.875rem;
+    color: var(--color-gray-400);
+    transition: color var(--transition-base);
+  }
+
+  .footer__link:hover {
+    color: #fff;
+  }
+
+  .footer__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+  }
+
+  .footer__contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-gray-400);
+    transition: color var(--transition-base);
+  }
+
+  .footer__contact-item:hover {
+    color: #fff;
+  }
+
+  .footer__contact-item svg,
+  .footer__contact-text svg {
+    flex-shrink: 0;
+    color: var(--color-crimson);
+  }
+
+  .footer__contact-text {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--color-gray-400);
+    line-height: 1.6;
+  }
+
+  /* Bottom */
+  .footer__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+
+  .footer__copyright {
+    font-size: 0.8125rem;
+    color: #444;
+  }
+
+  .footer__legal {
+    font-size: 0.75rem;
+    color: #333;
+  }
+
+  @media (min-width: 640px) {
+    .footer__top {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .footer__top {
+      grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    }
+
+    .footer__brand {
+      grid-column: auto;
+    }
+
+    .footer__bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+    }
+  }
+</style>

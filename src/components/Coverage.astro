@@ -1,0 +1,279 @@
+---
+const cities = [
+  { name: 'Alcalá de Henares', province: 'Madrid', distance: 'Sede central' },
+  { name: 'Torrejón de Ardoz', province: 'Madrid', distance: '12 km' },
+  { name: 'Coslada', province: 'Madrid', distance: '18 km' },
+  { name: 'Guadalajara', province: 'Guadalajara', distance: '28 km' },
+  { name: 'San Fernando de Henares', province: 'Madrid', distance: '22 km' },
+  { name: 'Azuqueca de Henares', province: 'Guadalajara', distance: '15 km' },
+];
+---
+
+<section class="coverage" id="cobertura" aria-labelledby="coverage-heading">
+  <div class="container">
+    <div class="coverage__inner">
+
+      <!-- Map side -->
+      <div class="coverage__map" aria-hidden="true">
+        <div class="coverage__map-frame">
+          <!-- Elegant SVG map placeholder representing the Corredor del Henares -->
+          <svg
+            class="coverage__map-svg"
+            viewBox="0 0 480 520"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            role="img"
+            aria-label="Mapa esquemático del Corredor del Henares"
+          >
+            <!-- Background -->
+            <rect width="480" height="520" fill="#1A1A1A"/>
+
+            <!-- River Henares (main line) -->
+            <path d="M20 360 Q80 340 140 310 Q200 280 260 255 Q320 230 380 210 Q420 195 460 185"
+              stroke="#C41E3A" stroke-width="2" stroke-opacity="0.5" fill="none" stroke-dasharray="6 3"/>
+
+            <!-- Roads -->
+            <path d="M0 280 L480 260" stroke="#333" stroke-width="6" fill="none"/>
+            <path d="M0 295 L480 275" stroke="#333" stroke-width="2" fill="none"/>
+            <path d="M240 0 L250 520" stroke="#2A2A2A" stroke-width="4" fill="none"/>
+
+            <!-- City dots -->
+            <!-- Alcalá de Henares (central, large) -->
+            <circle cx="220" cy="270" r="14" fill="#C41E3A" opacity="0.9"/>
+            <circle cx="220" cy="270" r="22" fill="#C41E3A" opacity="0.15"/>
+            <text x="244" y="266" fill="#fff" font-size="11" font-family="Inter, sans-serif" font-weight="600">Alcalá de Henares</text>
+            <text x="244" y="280" fill="#999" font-size="9" font-family="Inter, sans-serif">Sede central</text>
+
+            <!-- Torrejón de Ardoz -->
+            <circle cx="155" cy="295" r="8" fill="#C41E3A" opacity="0.7"/>
+            <circle cx="155" cy="295" r="14" fill="#C41E3A" opacity="0.12"/>
+            <text x="100" y="316" fill="#ccc" font-size="10" font-family="Inter, sans-serif">Torrejón de Ardoz</text>
+
+            <!-- Coslada -->
+            <circle cx="105" cy="315" r="7" fill="#C41E3A" opacity="0.6"/>
+            <circle cx="105" cy="315" r="12" fill="#C41E3A" opacity="0.1"/>
+            <text x="55" y="336" fill="#ccc" font-size="10" font-family="Inter, sans-serif">Coslada</text>
+
+            <!-- San Fernando de Henares -->
+            <circle cx="130" cy="340" r="7" fill="#C41E3A" opacity="0.6"/>
+            <text x="58" y="362" fill="#ccc" font-size="10" font-family="Inter, sans-serif">San Fernando</text>
+
+            <!-- Guadalajara -->
+            <circle cx="360" cy="210" r="9" fill="#C41E3A" opacity="0.7"/>
+            <circle cx="360" cy="210" r="16" fill="#C41E3A" opacity="0.12"/>
+            <text x="374" y="206" fill="#ccc" font-size="10" font-family="Inter, sans-serif">Guadalajara</text>
+
+            <!-- Azuqueca de Henares -->
+            <circle cx="295" cy="240" r="7" fill="#C41E3A" opacity="0.6"/>
+            <text x="305" y="256" fill="#ccc" font-size="10" font-family="Inter, sans-serif">Azuqueca</text>
+
+            <!-- Coverage radius -->
+            <circle cx="220" cy="270" r="160" stroke="#C41E3A" stroke-width="1"
+              stroke-opacity="0.15" fill="#C41E3A" fill-opacity="0.04" stroke-dasharray="4 4"/>
+
+            <!-- Connecting lines -->
+            <line x1="220" y1="270" x2="155" y2="295" stroke="#C41E3A" stroke-width="1" stroke-opacity="0.3"/>
+            <line x1="220" y1="270" x2="105" y2="315" stroke="#C41E3A" stroke-width="1" stroke-opacity="0.3"/>
+            <line x1="220" y1="270" x2="130" y2="340" stroke="#C41E3A" stroke-width="1" stroke-opacity="0.3"/>
+            <line x1="220" y1="270" x2="360" y2="210" stroke="#C41E3A" stroke-width="1" stroke-opacity="0.3"/>
+            <line x1="220" y1="270" x2="295" y2="240" stroke="#C41E3A" stroke-width="1" stroke-opacity="0.3"/>
+
+            <!-- Label -->
+            <text x="24" y="40" fill="#666" font-size="9" font-family="Inter, sans-serif" letter-spacing="2" text-transform="uppercase">CORREDOR DEL HENARES</text>
+            <line x1="24" y1="46" x2="240" y2="46" stroke="#333" stroke-width="1"/>
+          </svg>
+
+          <!-- Map caption -->
+          <div class="coverage__map-caption">
+            Área de cobertura — Corredor del Henares
+          </div>
+        </div>
+      </div>
+
+      <!-- Cities list side -->
+      <div class="coverage__content">
+        <span class="section-label">Dónde llegamos</span>
+        <h2 class="coverage__title" id="coverage-heading">
+          Presentes en<br />
+          <em>toda la comarca</em>
+        </h2>
+        <p class="coverage__intro">
+          Cubrimos con entrega diaria todos los municipios del Corredor del Henares,
+          tanto la zona madrileña como la parte alcarreña.
+        </p>
+
+        <ul class="coverage__cities" role="list">
+          {cities.map((city) => (
+            <li class="coverage__city-item">
+              <div class="coverage__city-icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="coverage__city-info">
+                <span class="coverage__city-name">{city.name}</span>
+                <span class="coverage__city-province">{city.province}</span>
+              </div>
+              <span class="coverage__city-distance">{city.distance}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="coverage__note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <p>¿Tu localidad no aparece en la lista? Consúltanos — podemos estudiar ampliar la ruta.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .coverage {
+    background-color: var(--color-warm-bg);
+    padding: 5rem 0;
+  }
+
+  .coverage__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  /* Map */
+  .coverage__map-frame {
+    position: relative;
+    background-color: #111;
+    border: 1px solid #2A2A2A;
+    overflow: hidden;
+  }
+
+  .coverage__map-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .coverage__map-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gray-400);
+    text-align: center;
+  }
+
+  /* Content */
+  .coverage__title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--color-black);
+    margin-bottom: 1.25rem;
+  }
+
+  .coverage__title em {
+    font-style: italic;
+    color: var(--color-crimson);
+  }
+
+  .coverage__intro {
+    color: var(--color-gray-600);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+
+  .coverage__cities {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .coverage__city-item {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--color-gray-200);
+    transition: background-color var(--transition-base);
+  }
+
+  .coverage__city-item:first-child {
+    border-top: 1px solid var(--color-gray-200);
+  }
+
+  .coverage__city-icon {
+    color: var(--color-crimson);
+    flex-shrink: 0;
+    display: flex;
+  }
+
+  .coverage__city-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+  }
+
+  .coverage__city-name {
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-black);
+  }
+
+  .coverage__city-province {
+    font-size: 0.75rem;
+    color: var(--color-gray-400);
+    letter-spacing: 0.04em;
+  }
+
+  .coverage__city-distance {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-gray-600);
+    text-align: right;
+  }
+
+  .coverage__note {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    background-color: rgba(196, 30, 58, 0.06);
+    border-left: 2px solid var(--color-crimson);
+  }
+
+  .coverage__note svg {
+    color: var(--color-crimson);
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+
+  .coverage__note p {
+    font-size: 0.875rem;
+    color: var(--color-gray-600);
+    line-height: 1.6;
+  }
+
+  @media (min-width: 768px) {
+    .coverage__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+  }
+</style>
